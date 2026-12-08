@@ -3,11 +3,11 @@ USE BOOKS;
 
 CREATE TABLE CREATORS(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    firstname VARCHAR(20)
+    firstname VARCHAR(20),
     surname VARCHAR(20)
 );
 
-CREATE TABLE BOOK(
+CREATE TABLE BOOKS(
     id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(100),
     creator INT,
@@ -18,12 +18,17 @@ CREATE TABLE BOOK(
 
 CREATE TABLE PAGE(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    page_num INT
+    page_num INT,
     book_id INT,
     CONSTRAINT fk_book
     FOREIGN KEY (book_id)
-    REFERENCES BOOK(id),
+    REFERENCES BOOKS(id),
     UNIQUE(page_num, book_id)
+);
+
+CREATE TABLE GENRE(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    genrename VARCHAR(20)
 );
 
 CREATE TABLE GENRE_BOOK(
@@ -35,10 +40,5 @@ CREATE TABLE GENRE_BOOK(
         REFERENCES GENRE(id),
     CONSTRAINT fk_book
         FOREIGN KEY (book)
-        REFERENCES BOOK(id)
-);
-
-CREATE TABLE GENRE(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    genrename VARCHAR(20)
+        REFERENCES BOOKS(id)
 );
