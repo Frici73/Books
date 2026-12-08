@@ -1,6 +1,6 @@
 const sql = require("mysql2/promise")
 
-const bookbiteDB = sql.createPool({
+const booksDB = sql.createPool({
     host:'localhost',
     user:'root',
     password: '',

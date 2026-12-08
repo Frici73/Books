@@ -1,21 +1,19 @@
 CREATE DATABASE BOOKS CHARACTER SET UTF8;
 USE BOOKS;
 
-CREATE TABLE USERS(
+CREATE TABLE CREATORS(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    email VARCHAR(100) UNIQUE,
-    userName VARCHAR(50),
-    passwordHash VARCHAR(255)
+    firstname VARCHAR(20)
+    surname VARCHAR(20)
 );
 
 CREATE TABLE BOOK(
     id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(100),
     creator INT,
-    genre INT,
     CONSTRAINT fk_user
     FOREIGN KEY (creator)
-    REFERENCES USERS(id)
+    REFERENCES CREATORS(id)
 );
 
 CREATE TABLE PAGE(
@@ -26,4 +24,21 @@ CREATE TABLE PAGE(
     FOREIGN KEY (book_id)
     REFERENCES BOOK(id),
     UNIQUE(page_num, book_id)
-)
+);
+
+CREATE TABLE GENRE_BOOK(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    genre INT,
+    book INT,
+    CONSTRAINT fk_genre
+        FOREIGN KEY (genre)
+        REFERENCES GENRE(id),
+    CONSTRAINT fk_book
+        FOREIGN KEY (book)
+        REFERENCES BOOK(id)
+);
+
+CREATE TABLE GENRE(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    genrename VARCHAR(20)
+);
