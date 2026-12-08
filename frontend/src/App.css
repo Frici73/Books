@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lato:wght@400;600&display=swap');
+
+:root {
+  --plum: #4b2c48;
+  --coral: #ff6b6b;
+  --blush: #ffd1d1;
+  --sky: #8ed1f5;
+  --cream: #fff8f4;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 2.5rem;
+  background: var(--cream);
+  color: var(--plum);
+  font-family: 'Lato', sans-serif;
+  border-bottom: 2px solid var(--plum);
+  box-shadow: 0 4px 0 var(--blush);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+}
+
+.title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--plum);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--plum);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.info:hover {
+  background: var(--blush);
+  transform: translateY(-1px);
+}
+
+.info p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.info-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    padding: 0.8rem 1rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+}
