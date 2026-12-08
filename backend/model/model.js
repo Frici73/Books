@@ -10,7 +10,7 @@ const booksDB = sql.createPool({
 
 module.exports = {
     genres: async()=>{
-        return booksDB.query("SELECT genrename AS genre FROM genres")
+        return [booksDB.query("SELECT genrename AS genre FROM genres")]
     },
     searchingBook: async(title, genres) => {
         
