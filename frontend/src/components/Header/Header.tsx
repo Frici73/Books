@@ -2,7 +2,7 @@ import './Header.css';
 import { createSignal, createMemo, Show, For, Loading, Errored, onCleanup } from "solid-js";
 import { Portal } from "@solidjs/web";
 
-type Genre = { id: number; name: string };
+type Genre = {name: string };
 
 export default function Header() {
     const [infoOpen, setInfoOpen] = createSignal(false);
@@ -14,7 +14,7 @@ export default function Header() {
     onCleanup(() => document.removeEventListener("keydown", onKeyDown));
 
     async function fetchGenres(): Promise<Genre[]> {
-        const response = await fetch("/search/book/:book/:genres)");
+        const response: Response = await fetch("/search/book/genres)");
         if (!response.ok) throw new Error("Could not load genres");
         return response.json();
     }
@@ -61,13 +61,12 @@ export default function Header() {
                             )}>
                                 <Loading fallback={<p>Loading genres…</p>}>
                                     <ul class="genres">
-                                        <For each={genres()} keyed={(g) => g.id} fallback={<li>No genres found.</li>}>
+                                        <For each={genres()} keyed={(g) => g.name} fallback={<li>No genres found.</li>}>
                                             {(genre) => <li>{genre.name}</li>}
                                         </For>
                                     </ul>
                                 </Loading>
                             </Errored>
-
                             <button class="modal-close" onClick={() => setInfoOpen(false)}>
                                 Close
                             </button>
